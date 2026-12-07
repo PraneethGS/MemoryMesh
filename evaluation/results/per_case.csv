@@ -1,0 +1,151 @@
+answer_mode,aware_baseline_correct,aware_baseline_stale,baseline_correct,baseline_stale,case_id,decision_median_ms,decision_p95_ms,domain,expected,family,graph_dependency_edges,lexical_baseline,memorymesh,production_correct,production_stale,provenance_ok,retrieval_median_ms,retrieval_p95_ms,time_context_lexical_baseline
+,,,True,,action-1-new_fact,9.762,10.962,infrastructure,ADD,conflict_action,,ADD,ADD,True,,,,,
+,,,True,,action-1-same_fact_duplicate,3.369,3.576,infrastructure,REINFORCE,conflict_action,,REINFORCE,REINFORCE,True,,,,,
+,,,True,,action-1-independent_corroboration,3.783,4.288,infrastructure,REINFORCE,conflict_action,,REINFORCE,REINFORCE,True,,,,,
+,,,True,,action-1-explicit_update,5.853,6.537,infrastructure,REPLACE,conflict_action,,REPLACE,REPLACE,True,,,,,
+,,,False,,action-1-explicit_correction,5.84,5.957,infrastructure,MODIFY,conflict_action,,REPLACE,MODIFY,True,,,,,
+,,,False,,action-1-different_context,3.463,6.421,infrastructure,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,False,,action-1-multi_valued_owner,3.007,3.231,infrastructure,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,False,,action-1-comparable_conflict,4.081,4.206,infrastructure,DISPUTE,conflict_action,,REPLACE,DISPUTE,True,,,,,
+,,,False,,action-1-weak_source_conflict,2.947,3.701,infrastructure,REJECT,conflict_action,,REPLACE,REJECT,True,,,,,
+,,,False,,action-1-late_historical_arrival,3.036,3.348,infrastructure,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,True,,action-2-new_fact,9.214,11.461,policy,ADD,conflict_action,,ADD,ADD,True,,,,,
+,,,True,,action-2-same_fact_duplicate,3.182,3.625,policy,REINFORCE,conflict_action,,REINFORCE,REINFORCE,True,,,,,
+,,,True,,action-2-independent_corroboration,3.873,5.543,policy,REINFORCE,conflict_action,,REINFORCE,REINFORCE,True,,,,,
+,,,True,,action-2-explicit_update,5.991,6.173,policy,REPLACE,conflict_action,,REPLACE,REPLACE,True,,,,,
+,,,False,,action-2-explicit_correction,5.791,6.323,policy,MODIFY,conflict_action,,REPLACE,MODIFY,True,,,,,
+,,,False,,action-2-different_context,1.979,3.044,policy,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,False,,action-2-multi_valued_owner,1.901,3.085,policy,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,False,,action-2-comparable_conflict,3.828,4.167,policy,DISPUTE,conflict_action,,REPLACE,DISPUTE,True,,,,,
+,,,False,,action-2-weak_source_conflict,2.947,4.477,policy,REJECT,conflict_action,,REPLACE,REJECT,True,,,,,
+,,,False,,action-2-late_historical_arrival,2.518,3.981,policy,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,True,,action-3-new_fact,5.536,11.69,software,ADD,conflict_action,,ADD,ADD,True,,,,,
+,,,True,,action-3-same_fact_duplicate,3.355,5.161,software,REINFORCE,conflict_action,,REINFORCE,REINFORCE,True,,,,,
+,,,True,,action-3-independent_corroboration,4.138,4.335,software,REINFORCE,conflict_action,,REINFORCE,REINFORCE,True,,,,,
+,,,True,,action-3-explicit_update,5.618,6.042,software,REPLACE,conflict_action,,REPLACE,REPLACE,True,,,,,
+,,,False,,action-3-explicit_correction,5.732,7.031,software,MODIFY,conflict_action,,REPLACE,MODIFY,True,,,,,
+,,,False,,action-3-different_context,2.94,7.018,software,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,False,,action-3-multi_valued_owner,3.039,4.325,software,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,False,,action-3-comparable_conflict,4.003,4.208,software,DISPUTE,conflict_action,,REPLACE,DISPUTE,True,,,,,
+,,,False,,action-3-weak_source_conflict,1.738,1.84,software,REJECT,conflict_action,,REPLACE,REJECT,True,,,,,
+,,,False,,action-3-late_historical_arrival,1.761,3.214,software,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,True,,action-4-new_fact,9.117,13.771,inventory,ADD,conflict_action,,ADD,ADD,True,,,,,
+,,,True,,action-4-same_fact_duplicate,3.392,4.391,inventory,REINFORCE,conflict_action,,REINFORCE,REINFORCE,True,,,,,
+,,,True,,action-4-independent_corroboration,3.75,4.044,inventory,REINFORCE,conflict_action,,REINFORCE,REINFORCE,True,,,,,
+,,,True,,action-4-explicit_update,5.764,7.383,inventory,REPLACE,conflict_action,,REPLACE,REPLACE,True,,,,,
+,,,False,,action-4-explicit_correction,5.69,5.941,inventory,MODIFY,conflict_action,,REPLACE,MODIFY,True,,,,,
+,,,False,,action-4-different_context,3.153,3.889,inventory,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,False,,action-4-multi_valued_owner,2.998,3.239,inventory,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,False,,action-4-comparable_conflict,3.926,6.781,inventory,DISPUTE,conflict_action,,REPLACE,DISPUTE,True,,,,,
+,,,False,,action-4-weak_source_conflict,2.958,3.172,inventory,REJECT,conflict_action,,REPLACE,REJECT,True,,,,,
+,,,False,,action-4-late_historical_arrival,3.038,3.226,inventory,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,True,,action-5-new_fact,8.862,12.307,organization,ADD,conflict_action,,ADD,ADD,True,,,,,
+,,,True,,action-5-same_fact_duplicate,3.188,3.622,organization,REINFORCE,conflict_action,,REINFORCE,REINFORCE,True,,,,,
+,,,True,,action-5-independent_corroboration,3.899,4.104,organization,REINFORCE,conflict_action,,REINFORCE,REINFORCE,True,,,,,
+,,,True,,action-5-explicit_update,6.649,7.457,organization,REPLACE,conflict_action,,REPLACE,REPLACE,True,,,,,
+,,,False,,action-5-explicit_correction,5.77,6.071,organization,MODIFY,conflict_action,,REPLACE,MODIFY,True,,,,,
+,,,False,,action-5-different_context,3.002,3.633,organization,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,False,,action-5-multi_valued_owner,3.038,4.249,organization,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,False,,action-5-comparable_conflict,3.904,3.922,organization,DISPUTE,conflict_action,,REPLACE,DISPUTE,True,,,,,
+,,,False,,action-5-weak_source_conflict,3.059,3.279,organization,REJECT,conflict_action,,REPLACE,REJECT,True,,,,,
+,,,False,,action-5-late_historical_arrival,3.031,3.462,organization,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,True,,action-6-new_fact,9.016,9.195,vendor,ADD,conflict_action,,ADD,ADD,True,,,,,
+,,,True,,action-6-same_fact_duplicate,3.284,3.739,vendor,REINFORCE,conflict_action,,REINFORCE,REINFORCE,True,,,,,
+,,,True,,action-6-independent_corroboration,3.845,4.222,vendor,REINFORCE,conflict_action,,REINFORCE,REINFORCE,True,,,,,
+,,,True,,action-6-explicit_update,6.053,9.009,vendor,REPLACE,conflict_action,,REPLACE,REPLACE,True,,,,,
+,,,False,,action-6-explicit_correction,5.821,6.669,vendor,MODIFY,conflict_action,,REPLACE,MODIFY,True,,,,,
+,,,False,,action-6-different_context,3.221,3.306,vendor,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,False,,action-6-multi_valued_owner,3.013,3.177,vendor,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+,,,False,,action-6-comparable_conflict,3.872,4.215,vendor,DISPUTE,conflict_action,,REPLACE,DISPUTE,True,,,,,
+,,,False,,action-6-weak_source_conflict,3.008,3.042,vendor,REJECT,conflict_action,,REPLACE,REJECT,True,,,,,
+,,,False,,action-6-late_historical_arrival,3.098,3.562,vendor,COEXIST,conflict_action,,REPLACE,COEXIST,True,,,,,
+deterministic,True,False,True,False,temporal-1-historical_midpoint,,,infrastructure,3.10,temporal_retrieval,,3.10,3.10,True,False,,6.727,8.416,3.10
+deterministic,True,False,False,True,temporal-1-current_after_change,,,infrastructure,3.12,temporal_retrieval,,3.10,3.12,True,False,,6.522,7.929,3.12
+deterministic,True,False,True,False,temporal-1-inclusive_start_boundary,,,infrastructure,3.10,temporal_retrieval,,3.10,3.10,True,False,,6.542,7.139,3.10
+deterministic,True,False,True,False,temporal-1-inclusive_end_boundary,,,infrastructure,3.10,temporal_retrieval,,3.10,3.10,True,False,,6.781,7.552,3.10
+deterministic,True,False,False,True,temporal-1-before_first_validity,,,infrastructure,,temporal_retrieval,,3.10,,True,False,,5.987,6.488,
+deterministic,True,False,False,True,temporal-1-new_state_start_boundary,,,infrastructure,3.12,temporal_retrieval,,3.10,3.12,True,False,,6.856,8.934,3.12
+deterministic,True,False,False,True,temporal-1-validity_gap,,,infrastructure,,temporal_retrieval,,3.10,,True,False,,6.048,8.85,
+deterministic,True,False,False,True,temporal-1-future_only_before_effective,,,infrastructure,,temporal_retrieval,,3.12,,True,False,,5.872,6.066,
+deterministic,True,False,True,False,temporal-2-historical_midpoint,,,policy,90 days,temporal_retrieval,,90 days,90 days,True,False,,6.783,8.737,90 days
+deterministic,True,False,False,True,temporal-2-current_after_change,,,policy,120 days,temporal_retrieval,,90 days,120 days,True,False,,6.967,7.232,120 days
+deterministic,True,False,True,False,temporal-2-inclusive_start_boundary,,,policy,90 days,temporal_retrieval,,90 days,90 days,True,False,,7.139,7.485,90 days
+deterministic,True,False,True,False,temporal-2-inclusive_end_boundary,,,policy,90 days,temporal_retrieval,,90 days,90 days,True,False,,6.845,7.067,90 days
+deterministic,True,False,False,True,temporal-2-before_first_validity,,,policy,,temporal_retrieval,,90 days,,True,False,,6.16,6.854,
+deterministic,True,False,False,True,temporal-2-new_state_start_boundary,,,policy,120 days,temporal_retrieval,,90 days,120 days,True,False,,6.678,7.296,120 days
+deterministic,True,False,False,True,temporal-2-validity_gap,,,policy,,temporal_retrieval,,90 days,,True,False,,6.705,9.958,
+deterministic,True,False,False,True,temporal-2-future_only_before_effective,,,policy,,temporal_retrieval,,120 days,,True,False,,5.883,6.082,
+deterministic,True,False,True,False,temporal-3-historical_midpoint,,,software,v1.8,temporal_retrieval,,v1.8,v1.8,True,False,,6.795,7.183,v1.8
+deterministic,True,False,False,True,temporal-3-current_after_change,,,software,v2.0,temporal_retrieval,,v1.8,v2.0,True,False,,6.803,6.983,v2.0
+deterministic,True,False,True,False,temporal-3-inclusive_start_boundary,,,software,v1.8,temporal_retrieval,,v1.8,v1.8,True,False,,8.598,10.292,v1.8
+deterministic,True,False,True,False,temporal-3-inclusive_end_boundary,,,software,v1.8,temporal_retrieval,,v1.8,v1.8,True,False,,7.178,8.026,v1.8
+deterministic,True,False,False,True,temporal-3-before_first_validity,,,software,,temporal_retrieval,,v1.8,,True,False,,6.214,6.317,
+deterministic,True,False,False,True,temporal-3-new_state_start_boundary,,,software,v2.0,temporal_retrieval,,v1.8,v2.0,True,False,,6.864,7.186,v2.0
+deterministic,True,False,False,True,temporal-3-validity_gap,,,software,,temporal_retrieval,,v1.8,,True,False,,6.057,6.258,
+deterministic,True,False,False,True,temporal-3-future_only_before_effective,,,software,,temporal_retrieval,,v2.0,,True,False,,5.947,6.054,
+deterministic,True,False,True,False,temporal-4-historical_midpoint,,,inventory,12 units,temporal_retrieval,,12 units,12 units,True,False,,6.391,6.742,12 units
+deterministic,True,False,False,True,temporal-4-current_after_change,,,inventory,15 units,temporal_retrieval,,12 units,15 units,True,False,,6.5,6.716,15 units
+deterministic,True,False,True,False,temporal-4-inclusive_start_boundary,,,inventory,12 units,temporal_retrieval,,12 units,12 units,True,False,,6.824,7.074,12 units
+deterministic,True,False,True,False,temporal-4-inclusive_end_boundary,,,inventory,12 units,temporal_retrieval,,12 units,12 units,True,False,,6.745,7.186,12 units
+deterministic,True,False,False,True,temporal-4-before_first_validity,,,inventory,,temporal_retrieval,,12 units,,True,False,,6.091,6.54,
+deterministic,True,False,False,True,temporal-4-new_state_start_boundary,,,inventory,15 units,temporal_retrieval,,12 units,15 units,True,False,,6.573,6.79,15 units
+deterministic,True,False,False,True,temporal-4-validity_gap,,,inventory,,temporal_retrieval,,12 units,,True,False,,6.217,6.749,
+deterministic,True,False,False,True,temporal-4-future_only_before_effective,,,inventory,,temporal_retrieval,,15 units,,True,False,,6.63,8.632,
+deterministic,True,False,True,False,temporal-5-historical_midpoint,,,organization,Riley Chen,temporal_retrieval,,Riley Chen,Riley Chen,True,False,,6.578,6.813,Riley Chen
+deterministic,True,False,False,True,temporal-5-current_after_change,,,organization,Morgan Lee,temporal_retrieval,,Riley Chen,Morgan Lee,True,False,,6.554,6.631,Morgan Lee
+deterministic,True,False,True,False,temporal-5-inclusive_start_boundary,,,organization,Riley Chen,temporal_retrieval,,Riley Chen,Riley Chen,True,False,,6.5,7.342,Riley Chen
+deterministic,True,False,True,False,temporal-5-inclusive_end_boundary,,,organization,Riley Chen,temporal_retrieval,,Riley Chen,Riley Chen,True,False,,6.608,6.748,Riley Chen
+deterministic,True,False,False,True,temporal-5-before_first_validity,,,organization,,temporal_retrieval,,Riley Chen,,True,False,,6.225,6.375,
+deterministic,True,False,False,True,temporal-5-new_state_start_boundary,,,organization,Morgan Lee,temporal_retrieval,,Riley Chen,Morgan Lee,True,False,,6.637,7.402,Morgan Lee
+deterministic,True,False,False,True,temporal-5-validity_gap,,,organization,,temporal_retrieval,,Riley Chen,,True,False,,6.528,6.945,
+deterministic,True,False,False,True,temporal-5-future_only_before_effective,,,organization,,temporal_retrieval,,Morgan Lee,,True,False,,5.87,8.674,
+deterministic,True,False,False,False,context-1-specific_beats_general,,,infrastructure,3.12,context_retrieval,,3.10,3.12,True,False,,6.481,8.213,3.12
+deterministic,True,False,False,False,context-1-development_isolation,,,infrastructure,3.12,context_retrieval,,3.10,3.12,True,False,,6.949,8.14,3.12
+deterministic,True,False,True,False,context-1-general_fallback,,,infrastructure,3.10,context_retrieval,,3.10,3.10,True,False,,6.531,6.823,3.10
+deterministic,True,False,False,False,context-1-no_cross_context_leak,,,infrastructure,,context_retrieval,,3.12,,True,False,,5.935,6.008,
+deterministic,True,False,False,False,context-1-specific_beats_general_and_other,,,infrastructure,3.12,context_retrieval,,3.10,3.12,True,False,,6.717,6.925,3.12
+deterministic,True,False,True,False,context-1-case_insensitive_context,,,infrastructure,3.12,context_retrieval,,3.12,3.12,True,False,,6.625,6.752,3.12
+deterministic,True,False,False,False,context-2-specific_beats_general,,,policy,120 days,context_retrieval,,90 days,120 days,True,False,,6.786,7.264,120 days
+deterministic,True,False,False,False,context-2-development_isolation,,,policy,120 days,context_retrieval,,90 days,120 days,True,False,,6.727,7.224,120 days
+deterministic,True,False,True,False,context-2-general_fallback,,,policy,90 days,context_retrieval,,90 days,90 days,True,False,,6.856,7.17,90 days
+deterministic,True,False,False,False,context-2-no_cross_context_leak,,,policy,,context_retrieval,,120 days,,True,False,,6.217,6.318,
+deterministic,True,False,False,False,context-2-specific_beats_general_and_other,,,policy,120 days,context_retrieval,,90 days,120 days,True,False,,6.926,7.247,120 days
+deterministic,True,False,True,False,context-2-case_insensitive_context,,,policy,120 days,context_retrieval,,120 days,120 days,True,False,,6.878,7.227,120 days
+deterministic,True,False,False,False,context-3-specific_beats_general,,,software,v2.0,context_retrieval,,v1.8,v2.0,True,False,,6.684,6.975,v2.0
+deterministic,True,False,False,False,context-3-development_isolation,,,software,v2.0,context_retrieval,,v1.8,v2.0,True,False,,6.577,6.848,v2.0
+deterministic,True,False,True,False,context-3-general_fallback,,,software,v1.8,context_retrieval,,v1.8,v1.8,True,False,,6.537,9.347,v1.8
+deterministic,True,False,False,False,context-3-no_cross_context_leak,,,software,,context_retrieval,,v2.0,,True,False,,6.243,7.399,
+deterministic,True,False,False,False,context-3-specific_beats_general_and_other,,,software,v2.0,context_retrieval,,v1.8,v2.0,True,False,,6.886,7.716,v2.0
+deterministic,True,False,True,False,context-3-case_insensitive_context,,,software,v2.0,context_retrieval,,v2.0,v2.0,True,False,,7.547,8.904,v2.0
+deterministic,True,False,False,False,context-4-specific_beats_general,,,inventory,15 units,context_retrieval,,12 units,15 units,True,False,,8.951,12.749,15 units
+deterministic,True,False,False,False,context-4-development_isolation,,,inventory,15 units,context_retrieval,,12 units,15 units,True,False,,7.195,8.15,15 units
+deterministic,True,False,True,False,context-4-general_fallback,,,inventory,12 units,context_retrieval,,12 units,12 units,True,False,,6.966,6.978,12 units
+deterministic,True,False,False,False,context-4-no_cross_context_leak,,,inventory,,context_retrieval,,15 units,,True,False,,5.772,6.025,
+deterministic,True,False,False,False,context-4-specific_beats_general_and_other,,,inventory,15 units,context_retrieval,,12 units,15 units,True,False,,7.077,7.649,15 units
+deterministic,True,False,True,False,context-4-case_insensitive_context,,,inventory,15 units,context_retrieval,,15 units,15 units,True,False,,6.695,6.946,15 units
+deterministic,True,False,False,False,context-5-specific_beats_general,,,organization,Morgan Lee,context_retrieval,,Riley Chen,Morgan Lee,True,False,,6.934,7.379,Morgan Lee
+deterministic,True,False,False,False,context-5-development_isolation,,,organization,Morgan Lee,context_retrieval,,Riley Chen,Morgan Lee,True,False,,6.762,7.024,Morgan Lee
+deterministic,True,False,True,False,context-5-general_fallback,,,organization,Riley Chen,context_retrieval,,Riley Chen,Riley Chen,True,False,,7.08,11.245,Riley Chen
+deterministic,True,False,False,False,context-5-no_cross_context_leak,,,organization,,context_retrieval,,Morgan Lee,,True,False,,5.842,5.963,
+deterministic,True,False,False,False,context-5-specific_beats_general_and_other,,,organization,Morgan Lee,context_retrieval,,Riley Chen,Morgan Lee,True,False,,6.744,6.954,Morgan Lee
+deterministic,True,False,True,False,context-5-case_insensitive_context,,,organization,Morgan Lee,context_retrieval,,Morgan Lee,Morgan Lee,True,False,,6.775,7.839,Morgan Lee
+,,,,,dep-1-incompatible,,,infrastructure,review,dependency_provenance,0,,review,True,,,,,
+,,,,,dep-1-compatible,,,infrastructure,active,dependency_provenance,0,,active,True,,,,,
+,,,,,dep-1-cycle,,,infrastructure,active,dependency_provenance,2,,active,True,,,,,
+,,,,,dep-1-provenance,,,infrastructure,active,dependency_provenance,0,,active,True,,True,,,
+,,,,,dep-2-incompatible,,,policy,review,dependency_provenance,0,,review,True,,,,,
+,,,,,dep-2-compatible,,,policy,active,dependency_provenance,0,,active,True,,,,,
+,,,,,dep-2-cycle,,,policy,active,dependency_provenance,2,,active,True,,,,,
+,,,,,dep-2-provenance,,,policy,active,dependency_provenance,0,,active,True,,True,,,
+,,,,,dep-3-incompatible,,,software,review,dependency_provenance,0,,review,True,,,,,
+,,,,,dep-3-compatible,,,software,active,dependency_provenance,0,,active,True,,,,,
+,,,,,dep-3-cycle,,,software,active,dependency_provenance,2,,active,True,,,,,
+,,,,,dep-3-provenance,,,software,active,dependency_provenance,0,,active,True,,True,,,
+,,,,,dep-4-incompatible,,,inventory,review,dependency_provenance,0,,review,True,,,,,
+,,,,,dep-4-compatible,,,inventory,active,dependency_provenance,0,,active,True,,,,,
+,,,,,dep-4-cycle,,,inventory,active,dependency_provenance,2,,active,True,,,,,
+,,,,,dep-4-provenance,,,inventory,active,dependency_provenance,0,,active,True,,True,,,
+,,,,,dep-5-incompatible,,,organization,review,dependency_provenance,0,,review,True,,,,,
+,,,,,dep-5-compatible,,,organization,active,dependency_provenance,0,,active,True,,,,,
+,,,,,dep-5-cycle,,,organization,active,dependency_provenance,2,,active,True,,,,,
+,,,,,dep-5-provenance,,,organization,active,dependency_provenance,0,,active,True,,True,,,

@@ -1,0 +1,340 @@
+{
+  "status": "measured",
+  "generated_at": "2026-12-07T19:35:57.706573+00:00",
+  "dataset": {
+    "origin": "Hand-authored synthetic scenarios authored independently of MemoryMesh implementation functions; no real company or user data.",
+    "labeling": "Expected action/status/value labels are assigned in scenario definitions before system evaluation. Scenario construction code does not import the application.",
+    "conflict_samples": 60,
+    "temporal_samples": 40,
+    "context_samples": 30,
+    "dependency_provenance_samples": 20,
+    "domains": [
+      "infrastructure",
+      "inventory",
+      "organization",
+      "policy",
+      "software",
+      "vendor"
+    ]
+  },
+  "protocol": {
+    "warmups_per_case": 1,
+    "measured_repetitions_per_case": 5,
+    "provider_calls": 0,
+    "timings": "Local in-process CPU measurements; decision timer excludes fixture construction; retrieval timer includes production ranking and result construction."
+  },
+  "metrics": {
+    "conflict_action": {
+      "memorymesh": {
+        "accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "ADD": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "COEXIST": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          },
+          "DISPUTE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "MODIFY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "REINFORCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          },
+          "REJECT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "REPLACE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          }
+        },
+        "confusion_matrix": {
+          "ADD": {
+            "ADD": 6,
+            "COEXIST": 0,
+            "DISPUTE": 0,
+            "MODIFY": 0,
+            "REINFORCE": 0,
+            "REJECT": 0,
+            "REPLACE": 0
+          },
+          "COEXIST": {
+            "ADD": 0,
+            "COEXIST": 18,
+            "DISPUTE": 0,
+            "MODIFY": 0,
+            "REINFORCE": 0,
+            "REJECT": 0,
+            "REPLACE": 0
+          },
+          "DISPUTE": {
+            "ADD": 0,
+            "COEXIST": 0,
+            "DISPUTE": 6,
+            "MODIFY": 0,
+            "REINFORCE": 0,
+            "REJECT": 0,
+            "REPLACE": 0
+          },
+          "MODIFY": {
+            "ADD": 0,
+            "COEXIST": 0,
+            "DISPUTE": 0,
+            "MODIFY": 6,
+            "REINFORCE": 0,
+            "REJECT": 0,
+            "REPLACE": 0
+          },
+          "REINFORCE": {
+            "ADD": 0,
+            "COEXIST": 0,
+            "DISPUTE": 0,
+            "MODIFY": 0,
+            "REINFORCE": 12,
+            "REJECT": 0,
+            "REPLACE": 0
+          },
+          "REJECT": {
+            "ADD": 0,
+            "COEXIST": 0,
+            "DISPUTE": 0,
+            "MODIFY": 0,
+            "REINFORCE": 0,
+            "REJECT": 6,
+            "REPLACE": 0
+          },
+          "REPLACE": {
+            "ADD": 0,
+            "COEXIST": 0,
+            "DISPUTE": 0,
+            "MODIFY": 0,
+            "REINFORCE": 0,
+            "REJECT": 0,
+            "REPLACE": 6
+          }
+        },
+        "sample_count": 60
+      },
+      "lexical_baseline": {
+        "accuracy": 0.4,
+        "macro_precision": 0.306,
+        "macro_recall": 0.429,
+        "macro_f1": 0.321,
+        "per_class": {
+          "ADD": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "COEXIST": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 18
+          },
+          "DISPUTE": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "MODIFY": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "REINFORCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          },
+          "REJECT": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "REPLACE": {
+            "precision": 0.143,
+            "recall": 1.0,
+            "f1": 0.25,
+            "support": 6
+          }
+        },
+        "confusion_matrix": {
+          "ADD": {
+            "ADD": 6,
+            "COEXIST": 0,
+            "DISPUTE": 0,
+            "MODIFY": 0,
+            "REINFORCE": 0,
+            "REJECT": 0,
+            "REPLACE": 0
+          },
+          "COEXIST": {
+            "ADD": 0,
+            "COEXIST": 0,
+            "DISPUTE": 0,
+            "MODIFY": 0,
+            "REINFORCE": 0,
+            "REJECT": 0,
+            "REPLACE": 18
+          },
+          "DISPUTE": {
+            "ADD": 0,
+            "COEXIST": 0,
+            "DISPUTE": 0,
+            "MODIFY": 0,
+            "REINFORCE": 0,
+            "REJECT": 0,
+            "REPLACE": 6
+          },
+          "MODIFY": {
+            "ADD": 0,
+            "COEXIST": 0,
+            "DISPUTE": 0,
+            "MODIFY": 0,
+            "REINFORCE": 0,
+            "REJECT": 0,
+            "REPLACE": 6
+          },
+          "REINFORCE": {
+            "ADD": 0,
+            "COEXIST": 0,
+            "DISPUTE": 0,
+            "MODIFY": 0,
+            "REINFORCE": 12,
+            "REJECT": 0,
+            "REPLACE": 0
+          },
+          "REJECT": {
+            "ADD": 0,
+            "COEXIST": 0,
+            "DISPUTE": 0,
+            "MODIFY": 0,
+            "REINFORCE": 0,
+            "REJECT": 0,
+            "REPLACE": 6
+          },
+          "REPLACE": {
+            "ADD": 0,
+            "COEXIST": 0,
+            "DISPUTE": 0,
+            "MODIFY": 0,
+            "REINFORCE": 0,
+            "REJECT": 0,
+            "REPLACE": 6
+          }
+        },
+        "sample_count": 60
+      }
+    },
+    "temporal_retrieval": {
+      "memorymesh_accuracy": 1.0,
+      "lexical_baseline_accuracy": 0.375,
+      "time_context_aware_lexical_baseline_accuracy": 1.0,
+      "sample_count": 40
+    },
+    "context_retrieval": {
+      "memorymesh_accuracy": 1.0,
+      "lexical_baseline_accuracy": 0.333,
+      "time_context_aware_lexical_baseline_accuracy": 1.0,
+      "sample_count": 30
+    },
+    "stale_memory_retrieval_rate": {
+      "memorymesh": 0.0,
+      "lexical_baseline": 0.2,
+      "time_context_aware_lexical_baseline": 0.0,
+      "nonempty_temporal_context_cases": 50,
+      "definition": "Share of nonempty expected retrieval cases where the selected claim falls outside its valid interval at as_of. A wrong but still-valid value is a retrieval error, not counted as stale."
+    },
+    "dependency_status": {
+      "memorymesh": {
+        "accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "active": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 15
+          },
+          "review": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": {
+          "active": {
+            "active": 15,
+            "review": 0
+          },
+          "review": {
+            "active": 0,
+            "review": 5
+          }
+        },
+        "sample_count": 20
+      },
+      "cycle_projection_cases": 5,
+      "cycle_dependency_edges_observed": 10
+    },
+    "provenance": {
+      "cases": 5,
+      "retrieved_claims_with_source_trace": 5
+    },
+    "decision_latency_ms": {
+      "median": 3.776,
+      "p95": 9.151,
+      "sample_count": 300
+    },
+    "retrieval_latency_ms": {
+      "median": 6.667,
+      "p95": 8.601,
+      "case_count": 70,
+      "measured_calls": 350,
+      "aggregation": "Pooled across raw measured retrieval calls; per-case median and p95 remain in per_case.csv."
+    }
+  },
+  "limitations": [
+    "All records are synthetic and hand-authored; results are not estimates of production performance or generalization.",
+    "The lexical baselines are deliberately simple and receive the same memories, query, as-of date, and context; the fully naive baseline ignores temporal/context constraints, while the aware baseline uses direct hard filters and lexical overlap.",
+    "Action labels encode explicit scenario semantics and are not human-adjudicated real-world outcomes.",
+    "Dependency metrics cover direct relationships, a graph cycle projection and provenance traceability; transitive review propagation is covered by backend regression tests but is not scored by this direct-dependency fixture.",
+    "Deterministic extraction and Gemini are not evaluated here; provider calls are forcibly disabled.",
+    "Confidence remains a heuristic and is not calibrated."
+  ]
+}

@@ -1,0 +1,3727 @@
+{
+  "dataset_origin": "Hand-authored synthetic scenarios authored independently of MemoryMesh implementation functions; no real company or user data.",
+  "labeling": "Expected action/status/value labels are assigned in scenario definitions before system evaluation. Scenario construction code does not import the application.",
+  "cases": [
+    {
+      "id": "action-1-new_fact",
+      "domain": "infrastructure",
+      "scenario": "new_fact",
+      "existing": [],
+      "incoming": {
+        "subject": "Server Atlas Annex",
+        "predicate": "Python version",
+        "value": "3.12",
+        "context": "Production",
+        "source_reliability": 0.88,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "ADD"
+    },
+    {
+      "id": "action-1-same_fact_duplicate",
+      "domain": "infrastructure",
+      "scenario": "same_fact_duplicate",
+      "existing": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "source_reliability": 0.88,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Server Atlas",
+        "predicate": "Python version",
+        "value": "3.10",
+        "context": "Production",
+        "source_reliability": 0.88,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "same_as_existing",
+      "expected": "REINFORCE"
+    },
+    {
+      "id": "action-1-independent_corroboration",
+      "domain": "infrastructure",
+      "scenario": "independent_corroboration",
+      "existing": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "source_reliability": 0.88,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Server Atlas",
+        "predicate": "Python version",
+        "value": "3.10",
+        "context": "Production",
+        "source_reliability": 0.88,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REINFORCE"
+    },
+    {
+      "id": "action-1-explicit_update",
+      "domain": "infrastructure",
+      "scenario": "explicit_update",
+      "existing": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "source_reliability": 0.88,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Server Atlas",
+        "predicate": "Python version",
+        "value": "3.12",
+        "context": "Production",
+        "source_reliability": 0.9,
+        "event_type": "upgrade",
+        "valid_from": "2026-03-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REPLACE"
+    },
+    {
+      "id": "action-1-explicit_correction",
+      "domain": "infrastructure",
+      "scenario": "explicit_correction",
+      "existing": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "source_reliability": 0.88,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Server Atlas",
+        "predicate": "Python version",
+        "value": "3.12",
+        "context": "Production",
+        "source_reliability": 0.88,
+        "event_type": "assertion",
+        "valid_from": "2026-03-01",
+        "explicit_correction": true
+      },
+      "incoming_source_relation": "independent",
+      "expected": "MODIFY"
+    },
+    {
+      "id": "action-1-different_context",
+      "domain": "infrastructure",
+      "scenario": "different_context",
+      "existing": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "source_reliability": 0.88,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Server Atlas",
+        "predicate": "Python version",
+        "value": "3.12",
+        "context": "Staging",
+        "source_reliability": 0.88,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-1-multi_valued_owner",
+      "domain": "infrastructure",
+      "scenario": "multi_valued_owner",
+      "existing": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "owner",
+          "value": "Team Red",
+          "context": "Production",
+          "source_reliability": 0.88,
+          "event_type": "assertion"
+        }
+      ],
+      "incoming": {
+        "subject": "Server Atlas",
+        "predicate": "owner",
+        "value": "Team Blue",
+        "context": "Production",
+        "source_reliability": 0.88,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-1-comparable_conflict",
+      "domain": "infrastructure",
+      "scenario": "comparable_conflict",
+      "existing": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "source_reliability": 0.82,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Server Atlas",
+        "predicate": "Python version",
+        "value": "3.12",
+        "context": "Production",
+        "source_reliability": 0.82,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "DISPUTE"
+    },
+    {
+      "id": "action-1-weak_source_conflict",
+      "domain": "infrastructure",
+      "scenario": "weak_source_conflict",
+      "existing": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "source_reliability": 0.92,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Server Atlas",
+        "predicate": "Python version",
+        "value": "3.12",
+        "context": "Production",
+        "source_reliability": 0.1,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REJECT"
+    },
+    {
+      "id": "action-1-late_historical_arrival",
+      "domain": "infrastructure",
+      "scenario": "late_historical_arrival",
+      "existing": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Production",
+          "source_reliability": 0.88,
+          "event_type": "assertion",
+          "valid_from": "2026-02-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Server Atlas",
+        "predicate": "Python version",
+        "value": "3.10",
+        "context": "Production",
+        "source_reliability": 0.88,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-2-new_fact",
+      "domain": "policy",
+      "scenario": "new_fact",
+      "existing": [],
+      "incoming": {
+        "subject": "Access Policy North Annex",
+        "predicate": "retention period",
+        "value": "120 days",
+        "context": "Governance",
+        "source_reliability": 0.86,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "ADD"
+    },
+    {
+      "id": "action-2-same_fact_duplicate",
+      "domain": "policy",
+      "scenario": "same_fact_duplicate",
+      "existing": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "source_reliability": 0.86,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Access Policy North",
+        "predicate": "retention period",
+        "value": "90 days",
+        "context": "Governance",
+        "source_reliability": 0.86,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "same_as_existing",
+      "expected": "REINFORCE"
+    },
+    {
+      "id": "action-2-independent_corroboration",
+      "domain": "policy",
+      "scenario": "independent_corroboration",
+      "existing": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "source_reliability": 0.86,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Access Policy North",
+        "predicate": "retention period",
+        "value": "90 days",
+        "context": "Governance",
+        "source_reliability": 0.86,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REINFORCE"
+    },
+    {
+      "id": "action-2-explicit_update",
+      "domain": "policy",
+      "scenario": "explicit_update",
+      "existing": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "source_reliability": 0.86,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Access Policy North",
+        "predicate": "retention period",
+        "value": "120 days",
+        "context": "Governance",
+        "source_reliability": 0.88,
+        "event_type": "upgrade",
+        "valid_from": "2026-03-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REPLACE"
+    },
+    {
+      "id": "action-2-explicit_correction",
+      "domain": "policy",
+      "scenario": "explicit_correction",
+      "existing": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "source_reliability": 0.86,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Access Policy North",
+        "predicate": "retention period",
+        "value": "120 days",
+        "context": "Governance",
+        "source_reliability": 0.86,
+        "event_type": "assertion",
+        "valid_from": "2026-03-01",
+        "explicit_correction": true
+      },
+      "incoming_source_relation": "independent",
+      "expected": "MODIFY"
+    },
+    {
+      "id": "action-2-different_context",
+      "domain": "policy",
+      "scenario": "different_context",
+      "existing": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "source_reliability": 0.86,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Access Policy North",
+        "predicate": "retention period",
+        "value": "120 days",
+        "context": "Staging",
+        "source_reliability": 0.86,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-2-multi_valued_owner",
+      "domain": "policy",
+      "scenario": "multi_valued_owner",
+      "existing": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "owner",
+          "value": "Team Red",
+          "context": "Governance",
+          "source_reliability": 0.86,
+          "event_type": "assertion"
+        }
+      ],
+      "incoming": {
+        "subject": "Access Policy North",
+        "predicate": "owner",
+        "value": "Team Blue",
+        "context": "Governance",
+        "source_reliability": 0.86,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-2-comparable_conflict",
+      "domain": "policy",
+      "scenario": "comparable_conflict",
+      "existing": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "source_reliability": 0.82,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Access Policy North",
+        "predicate": "retention period",
+        "value": "120 days",
+        "context": "Governance",
+        "source_reliability": 0.82,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "DISPUTE"
+    },
+    {
+      "id": "action-2-weak_source_conflict",
+      "domain": "policy",
+      "scenario": "weak_source_conflict",
+      "existing": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "source_reliability": 0.92,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Access Policy North",
+        "predicate": "retention period",
+        "value": "120 days",
+        "context": "Governance",
+        "source_reliability": 0.1,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REJECT"
+    },
+    {
+      "id": "action-2-late_historical_arrival",
+      "domain": "policy",
+      "scenario": "late_historical_arrival",
+      "existing": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Governance",
+          "source_reliability": 0.86,
+          "event_type": "assertion",
+          "valid_from": "2026-02-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Access Policy North",
+        "predicate": "retention period",
+        "value": "90 days",
+        "context": "Governance",
+        "source_reliability": 0.86,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-3-new_fact",
+      "domain": "software",
+      "scenario": "new_fact",
+      "existing": [],
+      "incoming": {
+        "subject": "Service Cedar Annex",
+        "predicate": "runtime version",
+        "value": "v2.0",
+        "context": "Production",
+        "source_reliability": 0.92,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "ADD"
+    },
+    {
+      "id": "action-3-same_fact_duplicate",
+      "domain": "software",
+      "scenario": "same_fact_duplicate",
+      "existing": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "source_reliability": 0.92,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Service Cedar",
+        "predicate": "runtime version",
+        "value": "v1.8",
+        "context": "Production",
+        "source_reliability": 0.92,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "same_as_existing",
+      "expected": "REINFORCE"
+    },
+    {
+      "id": "action-3-independent_corroboration",
+      "domain": "software",
+      "scenario": "independent_corroboration",
+      "existing": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "source_reliability": 0.92,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Service Cedar",
+        "predicate": "runtime version",
+        "value": "v1.8",
+        "context": "Production",
+        "source_reliability": 0.92,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REINFORCE"
+    },
+    {
+      "id": "action-3-explicit_update",
+      "domain": "software",
+      "scenario": "explicit_update",
+      "existing": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "source_reliability": 0.92,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Service Cedar",
+        "predicate": "runtime version",
+        "value": "v2.0",
+        "context": "Production",
+        "source_reliability": 0.9400000000000001,
+        "event_type": "upgrade",
+        "valid_from": "2026-03-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REPLACE"
+    },
+    {
+      "id": "action-3-explicit_correction",
+      "domain": "software",
+      "scenario": "explicit_correction",
+      "existing": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "source_reliability": 0.92,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Service Cedar",
+        "predicate": "runtime version",
+        "value": "v2.0",
+        "context": "Production",
+        "source_reliability": 0.92,
+        "event_type": "assertion",
+        "valid_from": "2026-03-01",
+        "explicit_correction": true
+      },
+      "incoming_source_relation": "independent",
+      "expected": "MODIFY"
+    },
+    {
+      "id": "action-3-different_context",
+      "domain": "software",
+      "scenario": "different_context",
+      "existing": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "source_reliability": 0.92,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Service Cedar",
+        "predicate": "runtime version",
+        "value": "v2.0",
+        "context": "Staging",
+        "source_reliability": 0.92,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-3-multi_valued_owner",
+      "domain": "software",
+      "scenario": "multi_valued_owner",
+      "existing": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "owner",
+          "value": "Team Red",
+          "context": "Production",
+          "source_reliability": 0.92,
+          "event_type": "assertion"
+        }
+      ],
+      "incoming": {
+        "subject": "Service Cedar",
+        "predicate": "owner",
+        "value": "Team Blue",
+        "context": "Production",
+        "source_reliability": 0.92,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-3-comparable_conflict",
+      "domain": "software",
+      "scenario": "comparable_conflict",
+      "existing": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "source_reliability": 0.82,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Service Cedar",
+        "predicate": "runtime version",
+        "value": "v2.0",
+        "context": "Production",
+        "source_reliability": 0.82,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "DISPUTE"
+    },
+    {
+      "id": "action-3-weak_source_conflict",
+      "domain": "software",
+      "scenario": "weak_source_conflict",
+      "existing": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "source_reliability": 0.92,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Service Cedar",
+        "predicate": "runtime version",
+        "value": "v2.0",
+        "context": "Production",
+        "source_reliability": 0.1,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REJECT"
+    },
+    {
+      "id": "action-3-late_historical_arrival",
+      "domain": "software",
+      "scenario": "late_historical_arrival",
+      "existing": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Production",
+          "source_reliability": 0.92,
+          "event_type": "assertion",
+          "valid_from": "2026-02-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Service Cedar",
+        "predicate": "runtime version",
+        "value": "v1.8",
+        "context": "Production",
+        "source_reliability": 0.92,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-4-new_fact",
+      "domain": "inventory",
+      "scenario": "new_fact",
+      "existing": [],
+      "incoming": {
+        "subject": "Warehouse Delta Annex",
+        "predicate": "stock level",
+        "value": "15 units",
+        "context": "North region",
+        "source_reliability": 0.84,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "ADD"
+    },
+    {
+      "id": "action-4-same_fact_duplicate",
+      "domain": "inventory",
+      "scenario": "same_fact_duplicate",
+      "existing": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "source_reliability": 0.84,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Warehouse Delta",
+        "predicate": "stock level",
+        "value": "12 units",
+        "context": "North region",
+        "source_reliability": 0.84,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "same_as_existing",
+      "expected": "REINFORCE"
+    },
+    {
+      "id": "action-4-independent_corroboration",
+      "domain": "inventory",
+      "scenario": "independent_corroboration",
+      "existing": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "source_reliability": 0.84,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Warehouse Delta",
+        "predicate": "stock level",
+        "value": "12 units",
+        "context": "North region",
+        "source_reliability": 0.84,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REINFORCE"
+    },
+    {
+      "id": "action-4-explicit_update",
+      "domain": "inventory",
+      "scenario": "explicit_update",
+      "existing": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "source_reliability": 0.84,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Warehouse Delta",
+        "predicate": "stock level",
+        "value": "15 units",
+        "context": "North region",
+        "source_reliability": 0.86,
+        "event_type": "upgrade",
+        "valid_from": "2026-03-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REPLACE"
+    },
+    {
+      "id": "action-4-explicit_correction",
+      "domain": "inventory",
+      "scenario": "explicit_correction",
+      "existing": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "source_reliability": 0.84,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Warehouse Delta",
+        "predicate": "stock level",
+        "value": "15 units",
+        "context": "North region",
+        "source_reliability": 0.84,
+        "event_type": "assertion",
+        "valid_from": "2026-03-01",
+        "explicit_correction": true
+      },
+      "incoming_source_relation": "independent",
+      "expected": "MODIFY"
+    },
+    {
+      "id": "action-4-different_context",
+      "domain": "inventory",
+      "scenario": "different_context",
+      "existing": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "source_reliability": 0.84,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Warehouse Delta",
+        "predicate": "stock level",
+        "value": "15 units",
+        "context": "Staging",
+        "source_reliability": 0.84,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-4-multi_valued_owner",
+      "domain": "inventory",
+      "scenario": "multi_valued_owner",
+      "existing": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "owner",
+          "value": "Team Red",
+          "context": "North region",
+          "source_reliability": 0.84,
+          "event_type": "assertion"
+        }
+      ],
+      "incoming": {
+        "subject": "Warehouse Delta",
+        "predicate": "owner",
+        "value": "Team Blue",
+        "context": "North region",
+        "source_reliability": 0.84,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-4-comparable_conflict",
+      "domain": "inventory",
+      "scenario": "comparable_conflict",
+      "existing": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "source_reliability": 0.82,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Warehouse Delta",
+        "predicate": "stock level",
+        "value": "15 units",
+        "context": "North region",
+        "source_reliability": 0.82,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "DISPUTE"
+    },
+    {
+      "id": "action-4-weak_source_conflict",
+      "domain": "inventory",
+      "scenario": "weak_source_conflict",
+      "existing": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "source_reliability": 0.92,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Warehouse Delta",
+        "predicate": "stock level",
+        "value": "15 units",
+        "context": "North region",
+        "source_reliability": 0.1,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REJECT"
+    },
+    {
+      "id": "action-4-late_historical_arrival",
+      "domain": "inventory",
+      "scenario": "late_historical_arrival",
+      "existing": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "North region",
+          "source_reliability": 0.84,
+          "event_type": "assertion",
+          "valid_from": "2026-02-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Warehouse Delta",
+        "predicate": "stock level",
+        "value": "12 units",
+        "context": "North region",
+        "source_reliability": 0.84,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-5-new_fact",
+      "domain": "organization",
+      "scenario": "new_fact",
+      "existing": [],
+      "incoming": {
+        "subject": "Team Meridian Annex",
+        "predicate": "manager",
+        "value": "Morgan Lee",
+        "context": "HR record",
+        "source_reliability": 0.93,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "ADD"
+    },
+    {
+      "id": "action-5-same_fact_duplicate",
+      "domain": "organization",
+      "scenario": "same_fact_duplicate",
+      "existing": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "source_reliability": 0.93,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Team Meridian",
+        "predicate": "manager",
+        "value": "Riley Chen",
+        "context": "HR record",
+        "source_reliability": 0.93,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "same_as_existing",
+      "expected": "REINFORCE"
+    },
+    {
+      "id": "action-5-independent_corroboration",
+      "domain": "organization",
+      "scenario": "independent_corroboration",
+      "existing": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "source_reliability": 0.93,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Team Meridian",
+        "predicate": "manager",
+        "value": "Riley Chen",
+        "context": "HR record",
+        "source_reliability": 0.93,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REINFORCE"
+    },
+    {
+      "id": "action-5-explicit_update",
+      "domain": "organization",
+      "scenario": "explicit_update",
+      "existing": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "source_reliability": 0.93,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Team Meridian",
+        "predicate": "manager",
+        "value": "Morgan Lee",
+        "context": "HR record",
+        "source_reliability": 0.9500000000000001,
+        "event_type": "upgrade",
+        "valid_from": "2026-03-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REPLACE"
+    },
+    {
+      "id": "action-5-explicit_correction",
+      "domain": "organization",
+      "scenario": "explicit_correction",
+      "existing": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "source_reliability": 0.93,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Team Meridian",
+        "predicate": "manager",
+        "value": "Morgan Lee",
+        "context": "HR record",
+        "source_reliability": 0.93,
+        "event_type": "assertion",
+        "valid_from": "2026-03-01",
+        "explicit_correction": true
+      },
+      "incoming_source_relation": "independent",
+      "expected": "MODIFY"
+    },
+    {
+      "id": "action-5-different_context",
+      "domain": "organization",
+      "scenario": "different_context",
+      "existing": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "source_reliability": 0.93,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Team Meridian",
+        "predicate": "manager",
+        "value": "Morgan Lee",
+        "context": "Staging",
+        "source_reliability": 0.93,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-5-multi_valued_owner",
+      "domain": "organization",
+      "scenario": "multi_valued_owner",
+      "existing": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "owner",
+          "value": "Team Red",
+          "context": "HR record",
+          "source_reliability": 0.93,
+          "event_type": "assertion"
+        }
+      ],
+      "incoming": {
+        "subject": "Team Meridian",
+        "predicate": "owner",
+        "value": "Team Blue",
+        "context": "HR record",
+        "source_reliability": 0.93,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-5-comparable_conflict",
+      "domain": "organization",
+      "scenario": "comparable_conflict",
+      "existing": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "source_reliability": 0.82,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Team Meridian",
+        "predicate": "manager",
+        "value": "Morgan Lee",
+        "context": "HR record",
+        "source_reliability": 0.82,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "DISPUTE"
+    },
+    {
+      "id": "action-5-weak_source_conflict",
+      "domain": "organization",
+      "scenario": "weak_source_conflict",
+      "existing": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "source_reliability": 0.92,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Team Meridian",
+        "predicate": "manager",
+        "value": "Morgan Lee",
+        "context": "HR record",
+        "source_reliability": 0.1,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REJECT"
+    },
+    {
+      "id": "action-5-late_historical_arrival",
+      "domain": "organization",
+      "scenario": "late_historical_arrival",
+      "existing": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "HR record",
+          "source_reliability": 0.93,
+          "event_type": "assertion",
+          "valid_from": "2026-02-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Team Meridian",
+        "predicate": "manager",
+        "value": "Riley Chen",
+        "context": "HR record",
+        "source_reliability": 0.93,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-6-new_fact",
+      "domain": "vendor",
+      "scenario": "new_fact",
+      "existing": [],
+      "incoming": {
+        "subject": "Vendor Summit Annex",
+        "predicate": "support tier",
+        "value": "Premium",
+        "context": "Contract",
+        "source_reliability": 0.91,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "ADD"
+    },
+    {
+      "id": "action-6-same_fact_duplicate",
+      "domain": "vendor",
+      "scenario": "same_fact_duplicate",
+      "existing": [
+        {
+          "subject": "Vendor Summit",
+          "predicate": "support tier",
+          "value": "Standard",
+          "context": "Contract",
+          "source_reliability": 0.91,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Vendor Summit",
+        "predicate": "support tier",
+        "value": "Standard",
+        "context": "Contract",
+        "source_reliability": 0.91,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "same_as_existing",
+      "expected": "REINFORCE"
+    },
+    {
+      "id": "action-6-independent_corroboration",
+      "domain": "vendor",
+      "scenario": "independent_corroboration",
+      "existing": [
+        {
+          "subject": "Vendor Summit",
+          "predicate": "support tier",
+          "value": "Standard",
+          "context": "Contract",
+          "source_reliability": 0.91,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Vendor Summit",
+        "predicate": "support tier",
+        "value": "Standard",
+        "context": "Contract",
+        "source_reliability": 0.91,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REINFORCE"
+    },
+    {
+      "id": "action-6-explicit_update",
+      "domain": "vendor",
+      "scenario": "explicit_update",
+      "existing": [
+        {
+          "subject": "Vendor Summit",
+          "predicate": "support tier",
+          "value": "Standard",
+          "context": "Contract",
+          "source_reliability": 0.91,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Vendor Summit",
+        "predicate": "support tier",
+        "value": "Premium",
+        "context": "Contract",
+        "source_reliability": 0.93,
+        "event_type": "upgrade",
+        "valid_from": "2026-03-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REPLACE"
+    },
+    {
+      "id": "action-6-explicit_correction",
+      "domain": "vendor",
+      "scenario": "explicit_correction",
+      "existing": [
+        {
+          "subject": "Vendor Summit",
+          "predicate": "support tier",
+          "value": "Standard",
+          "context": "Contract",
+          "source_reliability": 0.91,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Vendor Summit",
+        "predicate": "support tier",
+        "value": "Premium",
+        "context": "Contract",
+        "source_reliability": 0.91,
+        "event_type": "assertion",
+        "valid_from": "2026-03-01",
+        "explicit_correction": true
+      },
+      "incoming_source_relation": "independent",
+      "expected": "MODIFY"
+    },
+    {
+      "id": "action-6-different_context",
+      "domain": "vendor",
+      "scenario": "different_context",
+      "existing": [
+        {
+          "subject": "Vendor Summit",
+          "predicate": "support tier",
+          "value": "Standard",
+          "context": "Contract",
+          "source_reliability": 0.91,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Vendor Summit",
+        "predicate": "support tier",
+        "value": "Premium",
+        "context": "Staging",
+        "source_reliability": 0.91,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-6-multi_valued_owner",
+      "domain": "vendor",
+      "scenario": "multi_valued_owner",
+      "existing": [
+        {
+          "subject": "Vendor Summit",
+          "predicate": "owner",
+          "value": "Team Red",
+          "context": "Contract",
+          "source_reliability": 0.91,
+          "event_type": "assertion"
+        }
+      ],
+      "incoming": {
+        "subject": "Vendor Summit",
+        "predicate": "owner",
+        "value": "Team Blue",
+        "context": "Contract",
+        "source_reliability": 0.91,
+        "event_type": "assertion"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    },
+    {
+      "id": "action-6-comparable_conflict",
+      "domain": "vendor",
+      "scenario": "comparable_conflict",
+      "existing": [
+        {
+          "subject": "Vendor Summit",
+          "predicate": "support tier",
+          "value": "Standard",
+          "context": "Contract",
+          "source_reliability": 0.82,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Vendor Summit",
+        "predicate": "support tier",
+        "value": "Premium",
+        "context": "Contract",
+        "source_reliability": 0.82,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "DISPUTE"
+    },
+    {
+      "id": "action-6-weak_source_conflict",
+      "domain": "vendor",
+      "scenario": "weak_source_conflict",
+      "existing": [
+        {
+          "subject": "Vendor Summit",
+          "predicate": "support tier",
+          "value": "Standard",
+          "context": "Contract",
+          "source_reliability": 0.92,
+          "event_type": "assertion",
+          "valid_from": "2026-01-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Vendor Summit",
+        "predicate": "support tier",
+        "value": "Premium",
+        "context": "Contract",
+        "source_reliability": 0.1,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "REJECT"
+    },
+    {
+      "id": "action-6-late_historical_arrival",
+      "domain": "vendor",
+      "scenario": "late_historical_arrival",
+      "existing": [
+        {
+          "subject": "Vendor Summit",
+          "predicate": "support tier",
+          "value": "Premium",
+          "context": "Contract",
+          "source_reliability": 0.91,
+          "event_type": "assertion",
+          "valid_from": "2026-02-01"
+        }
+      ],
+      "incoming": {
+        "subject": "Vendor Summit",
+        "predicate": "support tier",
+        "value": "Standard",
+        "context": "Contract",
+        "source_reliability": 0.91,
+        "event_type": "assertion",
+        "valid_from": "2026-01-01"
+      },
+      "incoming_source_relation": "independent",
+      "expected": "COEXIST"
+    }
+  ],
+  "retrieval_cases": [
+    {
+      "id": "temporal-1-historical_midpoint",
+      "domain": "infrastructure",
+      "scenario": "historical_midpoint",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2025-04-15",
+      "context": "Production",
+      "expected_value": "3.10"
+    },
+    {
+      "id": "temporal-1-current_after_change",
+      "domain": "infrastructure",
+      "scenario": "current_after_change",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2025-09-01",
+      "context": "Production",
+      "expected_value": "3.12"
+    },
+    {
+      "id": "temporal-1-inclusive_start_boundary",
+      "domain": "infrastructure",
+      "scenario": "inclusive_start_boundary",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2025-01-01",
+      "context": "Production",
+      "expected_value": "3.10"
+    },
+    {
+      "id": "temporal-1-inclusive_end_boundary",
+      "domain": "infrastructure",
+      "scenario": "inclusive_end_boundary",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2025-06-30",
+      "context": "Production",
+      "expected_value": "3.10"
+    },
+    {
+      "id": "temporal-1-before_first_validity",
+      "domain": "infrastructure",
+      "scenario": "before_first_validity",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2024-12-31",
+      "context": "Production",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-1-new_state_start_boundary",
+      "domain": "infrastructure",
+      "scenario": "new_state_start_boundary",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2025-07-01",
+      "context": "Production",
+      "expected_value": "3.12"
+    },
+    {
+      "id": "temporal-1-validity_gap",
+      "domain": "infrastructure",
+      "scenario": "validity_gap",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-29"
+        },
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-02",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2025-06-30",
+      "context": "Production",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-1-future_only_before_effective",
+      "domain": "infrastructure",
+      "scenario": "future_only_before_effective",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2025-06-01",
+      "context": "Production",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-2-historical_midpoint",
+      "domain": "policy",
+      "scenario": "historical_midpoint",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Governance",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2025-04-15",
+      "context": "Governance",
+      "expected_value": "90 days"
+    },
+    {
+      "id": "temporal-2-current_after_change",
+      "domain": "policy",
+      "scenario": "current_after_change",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Governance",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2025-09-01",
+      "context": "Governance",
+      "expected_value": "120 days"
+    },
+    {
+      "id": "temporal-2-inclusive_start_boundary",
+      "domain": "policy",
+      "scenario": "inclusive_start_boundary",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Governance",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2025-01-01",
+      "context": "Governance",
+      "expected_value": "90 days"
+    },
+    {
+      "id": "temporal-2-inclusive_end_boundary",
+      "domain": "policy",
+      "scenario": "inclusive_end_boundary",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Governance",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2025-06-30",
+      "context": "Governance",
+      "expected_value": "90 days"
+    },
+    {
+      "id": "temporal-2-before_first_validity",
+      "domain": "policy",
+      "scenario": "before_first_validity",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Governance",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2024-12-31",
+      "context": "Governance",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-2-new_state_start_boundary",
+      "domain": "policy",
+      "scenario": "new_state_start_boundary",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Governance",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2025-07-01",
+      "context": "Governance",
+      "expected_value": "120 days"
+    },
+    {
+      "id": "temporal-2-validity_gap",
+      "domain": "policy",
+      "scenario": "validity_gap",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Governance",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-29"
+        },
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Governance",
+          "status": "active",
+          "valid_from": "2025-07-02",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2025-06-30",
+      "context": "Governance",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-2-future_only_before_effective",
+      "domain": "policy",
+      "scenario": "future_only_before_effective",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Governance",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2025-06-01",
+      "context": "Governance",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-3-historical_midpoint",
+      "domain": "software",
+      "scenario": "historical_midpoint",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2025-04-15",
+      "context": "Production",
+      "expected_value": "v1.8"
+    },
+    {
+      "id": "temporal-3-current_after_change",
+      "domain": "software",
+      "scenario": "current_after_change",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2025-09-01",
+      "context": "Production",
+      "expected_value": "v2.0"
+    },
+    {
+      "id": "temporal-3-inclusive_start_boundary",
+      "domain": "software",
+      "scenario": "inclusive_start_boundary",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2025-01-01",
+      "context": "Production",
+      "expected_value": "v1.8"
+    },
+    {
+      "id": "temporal-3-inclusive_end_boundary",
+      "domain": "software",
+      "scenario": "inclusive_end_boundary",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2025-06-30",
+      "context": "Production",
+      "expected_value": "v1.8"
+    },
+    {
+      "id": "temporal-3-before_first_validity",
+      "domain": "software",
+      "scenario": "before_first_validity",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2024-12-31",
+      "context": "Production",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-3-new_state_start_boundary",
+      "domain": "software",
+      "scenario": "new_state_start_boundary",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2025-07-01",
+      "context": "Production",
+      "expected_value": "v2.0"
+    },
+    {
+      "id": "temporal-3-validity_gap",
+      "domain": "software",
+      "scenario": "validity_gap",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-29"
+        },
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-02",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2025-06-30",
+      "context": "Production",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-3-future_only_before_effective",
+      "domain": "software",
+      "scenario": "future_only_before_effective",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2025-06-01",
+      "context": "Production",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-4-historical_midpoint",
+      "domain": "inventory",
+      "scenario": "historical_midpoint",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "North region",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2025-04-15",
+      "context": "North region",
+      "expected_value": "12 units"
+    },
+    {
+      "id": "temporal-4-current_after_change",
+      "domain": "inventory",
+      "scenario": "current_after_change",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "North region",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2025-09-01",
+      "context": "North region",
+      "expected_value": "15 units"
+    },
+    {
+      "id": "temporal-4-inclusive_start_boundary",
+      "domain": "inventory",
+      "scenario": "inclusive_start_boundary",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "North region",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2025-01-01",
+      "context": "North region",
+      "expected_value": "12 units"
+    },
+    {
+      "id": "temporal-4-inclusive_end_boundary",
+      "domain": "inventory",
+      "scenario": "inclusive_end_boundary",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "North region",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2025-06-30",
+      "context": "North region",
+      "expected_value": "12 units"
+    },
+    {
+      "id": "temporal-4-before_first_validity",
+      "domain": "inventory",
+      "scenario": "before_first_validity",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "North region",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2024-12-31",
+      "context": "North region",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-4-new_state_start_boundary",
+      "domain": "inventory",
+      "scenario": "new_state_start_boundary",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "North region",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2025-07-01",
+      "context": "North region",
+      "expected_value": "15 units"
+    },
+    {
+      "id": "temporal-4-validity_gap",
+      "domain": "inventory",
+      "scenario": "validity_gap",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "North region",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-29"
+        },
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "North region",
+          "status": "active",
+          "valid_from": "2025-07-02",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2025-06-30",
+      "context": "North region",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-4-future_only_before_effective",
+      "domain": "inventory",
+      "scenario": "future_only_before_effective",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "North region",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2025-06-01",
+      "context": "North region",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-5-historical_midpoint",
+      "domain": "organization",
+      "scenario": "historical_midpoint",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "HR record",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2025-04-15",
+      "context": "HR record",
+      "expected_value": "Riley Chen"
+    },
+    {
+      "id": "temporal-5-current_after_change",
+      "domain": "organization",
+      "scenario": "current_after_change",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "HR record",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2025-09-01",
+      "context": "HR record",
+      "expected_value": "Morgan Lee"
+    },
+    {
+      "id": "temporal-5-inclusive_start_boundary",
+      "domain": "organization",
+      "scenario": "inclusive_start_boundary",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "HR record",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2025-01-01",
+      "context": "HR record",
+      "expected_value": "Riley Chen"
+    },
+    {
+      "id": "temporal-5-inclusive_end_boundary",
+      "domain": "organization",
+      "scenario": "inclusive_end_boundary",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "HR record",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2025-06-30",
+      "context": "HR record",
+      "expected_value": "Riley Chen"
+    },
+    {
+      "id": "temporal-5-before_first_validity",
+      "domain": "organization",
+      "scenario": "before_first_validity",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "HR record",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2024-12-31",
+      "context": "HR record",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-5-new_state_start_boundary",
+      "domain": "organization",
+      "scenario": "new_state_start_boundary",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-30"
+        },
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "HR record",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2025-07-01",
+      "context": "HR record",
+      "expected_value": "Morgan Lee"
+    },
+    {
+      "id": "temporal-5-validity_gap",
+      "domain": "organization",
+      "scenario": "validity_gap",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "HR record",
+          "status": "historical",
+          "valid_from": "2025-01-01",
+          "valid_until": "2025-06-29"
+        },
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "HR record",
+          "status": "active",
+          "valid_from": "2025-07-02",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2025-06-30",
+      "context": "HR record",
+      "expected_value": null
+    },
+    {
+      "id": "temporal-5-future_only_before_effective",
+      "domain": "organization",
+      "scenario": "future_only_before_effective",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "HR record",
+          "status": "active",
+          "valid_from": "2025-07-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2025-06-01",
+      "context": "HR record",
+      "expected_value": null
+    }
+  ],
+  "context_cases": [
+    {
+      "id": "context-1-specific_beats_general",
+      "domain": "infrastructure",
+      "scenario": "specific_beats_general",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2026-06-01",
+      "context": "Production",
+      "expected_value": "3.12"
+    },
+    {
+      "id": "context-1-development_isolation",
+      "domain": "infrastructure",
+      "scenario": "development_isolation",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Development",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "3.12"
+    },
+    {
+      "id": "context-1-general_fallback",
+      "domain": "infrastructure",
+      "scenario": "general_fallback",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "3.10"
+    },
+    {
+      "id": "context-1-no_cross_context_leak",
+      "domain": "infrastructure",
+      "scenario": "no_cross_context_leak",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": null
+    },
+    {
+      "id": "context-1-specific_beats_general_and_other",
+      "domain": "infrastructure",
+      "scenario": "specific_beats_general_and_other",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.10",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Development",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "3.12"
+    },
+    {
+      "id": "context-1-case_insensitive_context",
+      "domain": "infrastructure",
+      "scenario": "case_insensitive_context",
+      "memories": [
+        {
+          "subject": "Server Atlas",
+          "predicate": "Python version",
+          "value": "3.12",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the Python version for Server Atlas?",
+      "as_of": "2026-06-01",
+      "context": "production",
+      "expected_value": "3.12"
+    },
+    {
+      "id": "context-2-specific_beats_general",
+      "domain": "policy",
+      "scenario": "specific_beats_general",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2026-06-01",
+      "context": "Production",
+      "expected_value": "120 days"
+    },
+    {
+      "id": "context-2-development_isolation",
+      "domain": "policy",
+      "scenario": "development_isolation",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Development",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "120 days"
+    },
+    {
+      "id": "context-2-general_fallback",
+      "domain": "policy",
+      "scenario": "general_fallback",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "90 days"
+    },
+    {
+      "id": "context-2-no_cross_context_leak",
+      "domain": "policy",
+      "scenario": "no_cross_context_leak",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": null
+    },
+    {
+      "id": "context-2-specific_beats_general_and_other",
+      "domain": "policy",
+      "scenario": "specific_beats_general_and_other",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "90 days",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Development",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "120 days"
+    },
+    {
+      "id": "context-2-case_insensitive_context",
+      "domain": "policy",
+      "scenario": "case_insensitive_context",
+      "memories": [
+        {
+          "subject": "Access Policy North",
+          "predicate": "retention period",
+          "value": "120 days",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the retention period for Access Policy North?",
+      "as_of": "2026-06-01",
+      "context": "production",
+      "expected_value": "120 days"
+    },
+    {
+      "id": "context-3-specific_beats_general",
+      "domain": "software",
+      "scenario": "specific_beats_general",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2026-06-01",
+      "context": "Production",
+      "expected_value": "v2.0"
+    },
+    {
+      "id": "context-3-development_isolation",
+      "domain": "software",
+      "scenario": "development_isolation",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Development",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "v2.0"
+    },
+    {
+      "id": "context-3-general_fallback",
+      "domain": "software",
+      "scenario": "general_fallback",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "v1.8"
+    },
+    {
+      "id": "context-3-no_cross_context_leak",
+      "domain": "software",
+      "scenario": "no_cross_context_leak",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": null
+    },
+    {
+      "id": "context-3-specific_beats_general_and_other",
+      "domain": "software",
+      "scenario": "specific_beats_general_and_other",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v1.8",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Development",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "v2.0"
+    },
+    {
+      "id": "context-3-case_insensitive_context",
+      "domain": "software",
+      "scenario": "case_insensitive_context",
+      "memories": [
+        {
+          "subject": "Service Cedar",
+          "predicate": "runtime version",
+          "value": "v2.0",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the runtime version for Service Cedar?",
+      "as_of": "2026-06-01",
+      "context": "production",
+      "expected_value": "v2.0"
+    },
+    {
+      "id": "context-4-specific_beats_general",
+      "domain": "inventory",
+      "scenario": "specific_beats_general",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2026-06-01",
+      "context": "Production",
+      "expected_value": "15 units"
+    },
+    {
+      "id": "context-4-development_isolation",
+      "domain": "inventory",
+      "scenario": "development_isolation",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "Development",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "15 units"
+    },
+    {
+      "id": "context-4-general_fallback",
+      "domain": "inventory",
+      "scenario": "general_fallback",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "12 units"
+    },
+    {
+      "id": "context-4-no_cross_context_leak",
+      "domain": "inventory",
+      "scenario": "no_cross_context_leak",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": null
+    },
+    {
+      "id": "context-4-specific_beats_general_and_other",
+      "domain": "inventory",
+      "scenario": "specific_beats_general_and_other",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "12 units",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "Development",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "15 units"
+    },
+    {
+      "id": "context-4-case_insensitive_context",
+      "domain": "inventory",
+      "scenario": "case_insensitive_context",
+      "memories": [
+        {
+          "subject": "Warehouse Delta",
+          "predicate": "stock level",
+          "value": "15 units",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the stock level for Warehouse Delta?",
+      "as_of": "2026-06-01",
+      "context": "production",
+      "expected_value": "15 units"
+    },
+    {
+      "id": "context-5-specific_beats_general",
+      "domain": "organization",
+      "scenario": "specific_beats_general",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2026-06-01",
+      "context": "Production",
+      "expected_value": "Morgan Lee"
+    },
+    {
+      "id": "context-5-development_isolation",
+      "domain": "organization",
+      "scenario": "development_isolation",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "Development",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "Morgan Lee"
+    },
+    {
+      "id": "context-5-general_fallback",
+      "domain": "organization",
+      "scenario": "general_fallback",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "Riley Chen"
+    },
+    {
+      "id": "context-5-no_cross_context_leak",
+      "domain": "organization",
+      "scenario": "no_cross_context_leak",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": null
+    },
+    {
+      "id": "context-5-specific_beats_general_and_other",
+      "domain": "organization",
+      "scenario": "specific_beats_general_and_other",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "General",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Riley Chen",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        },
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "Development",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2026-06-01",
+      "context": "Development",
+      "expected_value": "Morgan Lee"
+    },
+    {
+      "id": "context-5-case_insensitive_context",
+      "domain": "organization",
+      "scenario": "case_insensitive_context",
+      "memories": [
+        {
+          "subject": "Team Meridian",
+          "predicate": "manager",
+          "value": "Morgan Lee",
+          "context": "Production",
+          "status": "active",
+          "valid_from": "2024-01-01",
+          "valid_until": null
+        }
+      ],
+      "query": "What is the manager for Team Meridian?",
+      "as_of": "2026-06-01",
+      "context": "production",
+      "expected_value": "Morgan Lee"
+    }
+  ],
+  "dependency_cases": [
+    {
+      "id": "dep-1-incompatible",
+      "domain": "infrastructure",
+      "scenario": "direct_incompatible_update",
+      "subject": "Server Atlas",
+      "predicate": "Python version",
+      "context": "Production",
+      "required_value": "3.10",
+      "initial_value": "3.10",
+      "updated_value": "3.12",
+      "source_type": "release ticket",
+      "source_reliability": 0.88,
+      "expected_status": "review"
+    },
+    {
+      "id": "dep-1-compatible",
+      "domain": "infrastructure",
+      "scenario": "direct_compatible_evidence",
+      "subject": "Server Atlas",
+      "predicate": "Python version",
+      "context": "Production",
+      "required_value": "3.12",
+      "initial_value": "3.12",
+      "updated_value": null,
+      "source_type": "release ticket",
+      "source_reliability": 0.88,
+      "expected_status": "active"
+    },
+    {
+      "id": "dep-1-cycle",
+      "domain": "infrastructure",
+      "scenario": "cycle_safe_projection",
+      "subject": "Server Atlas",
+      "predicate": "Python version",
+      "context": "Production",
+      "required_value": "3.10",
+      "initial_value": null,
+      "updated_value": null,
+      "source_type": "release ticket",
+      "source_reliability": 0.88,
+      "expected_status": "active",
+      "cycle": true
+    },
+    {
+      "id": "dep-1-provenance",
+      "domain": "infrastructure",
+      "scenario": "retrieval_provenance",
+      "subject": "Server Atlas",
+      "predicate": "Python version",
+      "context": "Production",
+      "required_value": "3.10",
+      "initial_value": "3.10",
+      "updated_value": null,
+      "source_type": "release ticket",
+      "source_reliability": 0.88,
+      "expected_status": "active",
+      "check_provenance": true
+    },
+    {
+      "id": "dep-2-incompatible",
+      "domain": "policy",
+      "scenario": "direct_incompatible_update",
+      "subject": "Access Policy North",
+      "predicate": "retention period",
+      "context": "Governance",
+      "required_value": "90 days",
+      "initial_value": "90 days",
+      "updated_value": "120 days",
+      "source_type": "policy memo",
+      "source_reliability": 0.86,
+      "expected_status": "review"
+    },
+    {
+      "id": "dep-2-compatible",
+      "domain": "policy",
+      "scenario": "direct_compatible_evidence",
+      "subject": "Access Policy North",
+      "predicate": "retention period",
+      "context": "Governance",
+      "required_value": "120 days",
+      "initial_value": "120 days",
+      "updated_value": null,
+      "source_type": "policy memo",
+      "source_reliability": 0.86,
+      "expected_status": "active"
+    },
+    {
+      "id": "dep-2-cycle",
+      "domain": "policy",
+      "scenario": "cycle_safe_projection",
+      "subject": "Access Policy North",
+      "predicate": "retention period",
+      "context": "Governance",
+      "required_value": "90 days",
+      "initial_value": null,
+      "updated_value": null,
+      "source_type": "policy memo",
+      "source_reliability": 0.86,
+      "expected_status": "active",
+      "cycle": true
+    },
+    {
+      "id": "dep-2-provenance",
+      "domain": "policy",
+      "scenario": "retrieval_provenance",
+      "subject": "Access Policy North",
+      "predicate": "retention period",
+      "context": "Governance",
+      "required_value": "90 days",
+      "initial_value": "90 days",
+      "updated_value": null,
+      "source_type": "policy memo",
+      "source_reliability": 0.86,
+      "expected_status": "active",
+      "check_provenance": true
+    },
+    {
+      "id": "dep-3-incompatible",
+      "domain": "software",
+      "scenario": "direct_incompatible_update",
+      "subject": "Service Cedar",
+      "predicate": "runtime version",
+      "context": "Production",
+      "required_value": "v1.8",
+      "initial_value": "v1.8",
+      "updated_value": "v2.0",
+      "source_type": "change request",
+      "source_reliability": 0.92,
+      "expected_status": "review"
+    },
+    {
+      "id": "dep-3-compatible",
+      "domain": "software",
+      "scenario": "direct_compatible_evidence",
+      "subject": "Service Cedar",
+      "predicate": "runtime version",
+      "context": "Production",
+      "required_value": "v2.0",
+      "initial_value": "v2.0",
+      "updated_value": null,
+      "source_type": "change request",
+      "source_reliability": 0.92,
+      "expected_status": "active"
+    },
+    {
+      "id": "dep-3-cycle",
+      "domain": "software",
+      "scenario": "cycle_safe_projection",
+      "subject": "Service Cedar",
+      "predicate": "runtime version",
+      "context": "Production",
+      "required_value": "v1.8",
+      "initial_value": null,
+      "updated_value": null,
+      "source_type": "change request",
+      "source_reliability": 0.92,
+      "expected_status": "active",
+      "cycle": true
+    },
+    {
+      "id": "dep-3-provenance",
+      "domain": "software",
+      "scenario": "retrieval_provenance",
+      "subject": "Service Cedar",
+      "predicate": "runtime version",
+      "context": "Production",
+      "required_value": "v1.8",
+      "initial_value": "v1.8",
+      "updated_value": null,
+      "source_type": "change request",
+      "source_reliability": 0.92,
+      "expected_status": "active",
+      "check_provenance": true
+    },
+    {
+      "id": "dep-4-incompatible",
+      "domain": "inventory",
+      "scenario": "direct_incompatible_update",
+      "subject": "Warehouse Delta",
+      "predicate": "stock level",
+      "context": "North region",
+      "required_value": "12 units",
+      "initial_value": "12 units",
+      "updated_value": "15 units",
+      "source_type": "inventory ledger",
+      "source_reliability": 0.84,
+      "expected_status": "review"
+    },
+    {
+      "id": "dep-4-compatible",
+      "domain": "inventory",
+      "scenario": "direct_compatible_evidence",
+      "subject": "Warehouse Delta",
+      "predicate": "stock level",
+      "context": "North region",
+      "required_value": "15 units",
+      "initial_value": "15 units",
+      "updated_value": null,
+      "source_type": "inventory ledger",
+      "source_reliability": 0.84,
+      "expected_status": "active"
+    },
+    {
+      "id": "dep-4-cycle",
+      "domain": "inventory",
+      "scenario": "cycle_safe_projection",
+      "subject": "Warehouse Delta",
+      "predicate": "stock level",
+      "context": "North region",
+      "required_value": "12 units",
+      "initial_value": null,
+      "updated_value": null,
+      "source_type": "inventory ledger",
+      "source_reliability": 0.84,
+      "expected_status": "active",
+      "cycle": true
+    },
+    {
+      "id": "dep-4-provenance",
+      "domain": "inventory",
+      "scenario": "retrieval_provenance",
+      "subject": "Warehouse Delta",
+      "predicate": "stock level",
+      "context": "North region",
+      "required_value": "12 units",
+      "initial_value": "12 units",
+      "updated_value": null,
+      "source_type": "inventory ledger",
+      "source_reliability": 0.84,
+      "expected_status": "active",
+      "check_provenance": true
+    },
+    {
+      "id": "dep-5-incompatible",
+      "domain": "organization",
+      "scenario": "direct_incompatible_update",
+      "subject": "Team Meridian",
+      "predicate": "manager",
+      "context": "HR record",
+      "required_value": "Riley Chen",
+      "initial_value": "Riley Chen",
+      "updated_value": "Morgan Lee",
+      "source_type": "signed HR record",
+      "source_reliability": 0.93,
+      "expected_status": "review"
+    },
+    {
+      "id": "dep-5-compatible",
+      "domain": "organization",
+      "scenario": "direct_compatible_evidence",
+      "subject": "Team Meridian",
+      "predicate": "manager",
+      "context": "HR record",
+      "required_value": "Morgan Lee",
+      "initial_value": "Morgan Lee",
+      "updated_value": null,
+      "source_type": "signed HR record",
+      "source_reliability": 0.93,
+      "expected_status": "active"
+    },
+    {
+      "id": "dep-5-cycle",
+      "domain": "organization",
+      "scenario": "cycle_safe_projection",
+      "subject": "Team Meridian",
+      "predicate": "manager",
+      "context": "HR record",
+      "required_value": "Riley Chen",
+      "initial_value": null,
+      "updated_value": null,
+      "source_type": "signed HR record",
+      "source_reliability": 0.93,
+      "expected_status": "active",
+      "cycle": true
+    },
+    {
+      "id": "dep-5-provenance",
+      "domain": "organization",
+      "scenario": "retrieval_provenance",
+      "subject": "Team Meridian",
+      "predicate": "manager",
+      "context": "HR record",
+      "required_value": "Riley Chen",
+      "initial_value": "Riley Chen",
+      "updated_value": null,
+      "source_type": "signed HR record",
+      "source_reliability": 0.93,
+      "expected_status": "active",
+      "check_provenance": true
+    }
+  ]
+}
